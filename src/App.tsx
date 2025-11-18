@@ -1,25 +1,23 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import { Route, Routes } from 'react-router-dom';
+import { Layout } from './components/Layout';
+import { ConsoleList } from './pages/ConsoleList';
+import { ConsoleForm } from './pages/ConsoleForm';
+import { GameList } from './pages/GameList';
+import { GameForm } from './pages/GameForm';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Layout>
+      <Routes>
+        <Route path="/" element={<div>Bem-vindo ao Sisjog</div>} />
+        <Route path="/consoles" element={<ConsoleList />} />
+        <Route path="/consoles/novo" element={<ConsoleForm />} />
+        <Route path="/consoles/editar/:id" element={<ConsoleForm />} />
+        <Route path="/jogos" element={<GameList />} />
+        <Route path="/jogos/novo" element={<GameForm />} />
+        <Route path="/jogos/editar/:id" element={<GameForm />} />
+      </Routes>
+    </Layout>
   );
 }
 
