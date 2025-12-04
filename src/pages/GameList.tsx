@@ -41,8 +41,8 @@ export function GameList() {
         </button>
       </div>
 
-      <table className="table table-striped-columns table-bordered">
-        <thead className="table-dark">
+     <table className="table table-striped-columns table-bordered">
+        <thead>
           <tr>
             <th>ID</th>
             <th>Nome</th>

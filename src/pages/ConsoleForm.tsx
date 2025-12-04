@@ -29,6 +29,7 @@ export function ConsoleForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+     console.log("Submitting console:", formData); // 👈 AQUI
 
     try {
       if (isEdit) {
@@ -45,66 +46,74 @@ export function ConsoleForm() {
 
   return (
     <div className="container mt-4">
-      <h2>{isEdit ? 'Editar Console' : 'Novo Console'}</h2>
-      <form onSubmit={handleSubmit}>
-        <div className="mb-3">
-          <label>Nome</label>
-          <input
-            type="text"
-            className="form-control"
-            name="nome"
-            value={formData.nome}
-            onChange={handleChange}
-            required
-          />
-        </div>
+      <div className="border rounded shadow-sm p-4">
+        <h2 className="mb-4">{isEdit ? 'Editar Console' : 'Novo Console'}</h2>
+        <form onSubmit={handleSubmit}>
+          <div className="mb-3">
+            <label className="form-label">Nome</label>
+            <input
+              type="text"
+              className="form-control"
+              name="nome"
+              placeholder="Ex: PlayStation 2"
+              value={formData.nome}
+              onChange={handleChange}
+              required
+            />
+          </div>
 
-        <div className="mb-3">
-          <label>Marca</label>
-          <input
-            type="text"
-            className="form-control"
-            name="marca"
-            value={formData.marca}
-            onChange={handleChange}
-            required
-          />
-        </div>
+          <div className="mb-3">
+            <label className="form-label">Marca</label>
+            <input
+              type="text"
+              className="form-control"
+              name="marca"
+              placeholder="Ex: Sony, Microsoft, Nintendo..."
+              value={formData.marca}
+              onChange={handleChange}
+              required
+            />
+          </div>
 
-        <div className="mb-3">
-          <label>Ano de Lançamento</label>
-          <input
-            type="number"
-            className="form-control"
-            name="anoLancamento"
-            value={formData.anoLancamento}
-            onChange={handleChange}
-            required
-          />
-        </div>
+          <div className="mb-3">
+            <label className="form-label">Ano de Lançamento</label>
+            <input
+              type="number"
+              className="form-control"
+              name="anoLancamento"
+              placeholder="Ex: 2004"
+              value={formData.anoLancamento}
+              onChange={handleChange}
+              required
+            />
+          </div>
 
-        <div className="mb-3">
-          <label>Estado de Conservação</label>
-          <select
-            className="form-select"
-            name="estado"
-            value={formData.estado}
-            onChange={handleChange}
-            required
-          >
-            <option value="Novo">Novo</option>
-            <option value="Usado">Usado</option>
-            <option value="Danificado">Danificado</option>
-          </select>
-        </div>
+          <div className="mb-3">
+            <label className="form-label">Estado de Conservação</label>
+            <select
+              className="form-select"
+              name="estado"
+              value={formData.estado}
+              onChange={handleChange}
+              required
+            >
+              <option value="Novo">Novo</option>
+              <option value="Usado">Usado</option>
+              <option value="Danificado">Danificado</option>
+            </select>
+          </div>
 
-        <button className="btn btn-success me-2" type="submit">
-          Salvar
-        </button>
-        <button className="btn btn-secondary" type="button" onClick={() => navigate('/consoles')}>
-          Cancelar
-        </button>
-      </form>
+         <div className="d-flex justify-content-center gap-3 mt-4">
+  <button className="btn btn-dark" type="submit">
+    Salvar
+  </button>
+  <button className="btn btn-danger" type="button" onClick={() => navigate('/consoles')}>
+    Cancelar
+  </button>
+</div>
+
+        </form>
+      </div>
     </div>
   );
 }

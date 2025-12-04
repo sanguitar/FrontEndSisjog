@@ -1,33 +1,35 @@
 import axios from "axios";
 import { Game } from "../types/Game";
 
-const API_URL = "https://localhost:44397/api/Jogos";
+const API_URL = process.env.REACT_APP_API_URL;
 
+const api = axios.create({
+  baseURL: API_URL,
+});
 
 export const getGames = async (): Promise<Game[]> => {
-  const response = await axios.get(API_URL);
+  const response = await api.get("/Jogos");
   return response.data;
 };
 
 export const getGameById = async (id: number): Promise<Game> => {
-  const response = await axios.get(`${API_URL}/${id}`);
+  const response = await api.get(`/Jogos/${id}`);
   return response.data;
 };
 
 export const createGame = async (data: Game): Promise<void> => {
-  await axios.post(API_URL, data);
+  await api.post("/Jogos", data);
 };
 
 export const updateGame = async (data: Game): Promise<void> => {
-  await axios.put(`${API_URL}/${data.id}`, data);
+  await api.put(`/Jogos/${data.id}`, data);
 };
 
 export const deleteGame = async (id: number): Promise<void> => {
-  await axios.delete(`${API_URL}/${id}`);
+  await api.delete(`/Jogos/${id}`);
 };
 
-// Para popular o select de consoles no form de jogos
 export const getConsoles = async () => {
-  const response = await axios.get("https://localhost:7017/api/Consoles");
+  const response = await api.get("/VideoGameConsole");
   return response.data;
 };
